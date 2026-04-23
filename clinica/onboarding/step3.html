@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Área da Clínica — Etapa 3</title>
+
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/pages/clinic.css" />
+
+  <script defer src="../../assets/js/storage.js"></script>
+  <script defer src="../../assets/js/accessibility.js"></script>
+  <script defer src="../../assets/js/nav.js"></script>
+  <script defer src="../../assets/js/app-init.js"></script>
+
+  <script defer src="../../assets/js/pages/clinic-data.js"></script>
+  <script defer src="../../assets/js/pages/clinic-onboarding-step3.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Fluxo 05</span>
+      <h1>Equipe médica</h1>
+      <p class="lead">Etapa 3/6 — Cadastre profissionais (simplificado)</p>
+
+      <div class="stepbar">
+        <div class="step-pill"><span class="dot">1</span> Clínica</div>
+        <div class="step-pill"><span class="dot">2</span> Acessibilidade</div>
+        <div class="step-pill" data-active="true"><span class="dot">3</span> Equipe</div>
+        <div class="step-pill"><span class="dot">4</span> Agenda</div>
+        <div class="step-pill"><span class="dot">5</span> Verificação</div>
+        <div class="step-pill"><span class="dot">6</span> Ativar</div>
+      </div>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <form class="form" id="f3">
+          <div class="field">
+            <label for="team">Profissionais (um por linha)</label>
+            <textarea class="textarea" id="team" name="team" placeholder="Ex.: Dra. Ana Souza&#10;Dr. Bruno Silva"></textarea>
+            <div class="hint">No backend, isso vira cadastro com CRM, especialidades, agenda etc.</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Continuar</button>
+            <a class="btn btn-light" href="step2.html">Voltar</a>
+          </div>
+        </form>
+      </article>
+
+      <aside class="card">
+        <h2>Boas práticas</h2>
+        <div class="notice">
+          <strong>Treinamento e protocolos PCD</strong>
+          <p class="muted" style="margin:6px 0 0">
+            Depois podemos adicionar um checklist obrigatório de acessibilidade.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

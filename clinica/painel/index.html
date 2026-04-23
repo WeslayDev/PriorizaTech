@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel da Clínica</title>
+
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/pages/clinic.css" />
+
+  <script defer src="../../assets/js/storage.js"></script>
+  <script defer src="../../assets/js/accessibility.js"></script>
+  <script defer src="../../assets/js/nav.js"></script>
+  <script defer src="../../assets/js/app-init.js"></script>
+
+  <script defer src="../../assets/js/pages/clinic-data.js"></script>
+  <script defer src="../../assets/js/pages/clinic-panel.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Fluxo 05</span>
+      <h1>Painel de Agendamentos da Clínica</h1>
+      <p class="lead" id="sub">Gestão diária, fila e métricas de acessibilidade.</p>
+    </section>
+
+    <section class="board">
+      <div class="board-row">
+        <article class="kanban">
+          <h3>Fila de espera (hoje)</h3>
+          <div id="queue"></div>
+          <div class="actions" style="margin-top:12px">
+            <a class="btn btn-light" href="/clinica/painel/fila.html">Gerenciar fila</a>
+          </div>
+        </article>
+
+        <article class="kanban">
+          <h3>Próximos 7 dias</h3>
+          <div id="next7"></div>
+          <div class="kmeta">No backend isso vem de agendamentos reais.</div>
+        </article>
+
+        <article class="kanban">
+          <h3>Métricas Acessibilidade</h3>
+          <div id="metrics"></div>
+          <div class="actions" style="margin-top:12px">
+            <a class="btn btn-light" href="/clinica/painel/atendimento.html">Fluxo de atendimento</a>
+          </div>
+        </article>
+      </div>
+
+      <section class="card">
+        <h2>Atendimento na clínica</h2>
+        <p class="muted">
+          Fluxo: Chegada → Triagem PCD → Chamada prioritária → Consulta → Docs digitais → Avaliação.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/clinica/painel/atendimento.html">Abrir fluxo</a>
+          <a class="btn btn-light" href="/clinica/painel/pos-consulta.html">Pós-consulta</a>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

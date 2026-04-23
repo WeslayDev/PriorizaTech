@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agendamento — Detalhes</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/appointments.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+
+  <script defer src="../assets/js/pages/scheduling-data.js"></script>
+  <script defer src="../assets/js/pages/appointments-details.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="page-head">
+      <span class="badge">Fluxo 04</span>
+      <h1>Detalhes do agendamento</h1>
+      <p class="lead">Veja informações, reagende, cancele e outras ações.</p>
+    </section>
+
+    <section class="grid grid-2">
+      <article class="card">
+        <h2>Resumo</h2>
+        <div class="summary" id="summary"></div>
+
+        <hr class="sep" />
+
+        <div class="actions" id="actions"></div>
+      </article>
+
+      <aside class="card">
+        <h2>Ações rápidas</h2>
+        <div class="notice">
+          <strong>Adicionar ao calendário</strong>
+          <p class="muted" style="margin:6px 0 0">
+            No backend, você pode gerar arquivo .ics ou integrar com Google Calendar.
+          </p>
+        </div>
+
+        <div class="notice" style="margin-top:12px">
+          <strong>Compartilhar com cuidador</strong>
+          <p class="muted" style="margin:6px 0 0">
+            No backend, isso vira envio de link/QR via WhatsApp/email.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small class="muted">Fluxo 04 — Detalhes</small>
+      <small class="muted">PCD Saúde</small>
+    </div>
+  </footer>
+</body>
+</html>

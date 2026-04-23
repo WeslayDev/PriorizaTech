@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Dashboard</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/pages/admin.css" />
+
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/accessibility.js"></script>
+  <script defer src="../assets/js/nav.js"></script>
+  <script defer src="../assets/js/app-init.js"></script>
+
+  <script defer src="../assets/js/pages/admin-guard.js"></script>
+  <script defer src="../assets/js/pages/admin-data.js"></script>
+  <script defer src="../assets/js/pages/scheduling-data.js"></script>
+
+  <script defer src="../assets/js/pages/admin-dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="conteudo" class="container">
+    <section class="admin-hero card">
+      <span class="badge">Admin</span>
+      <h1 style="margin:10px 0 6px; letter-spacing:-.03em;">Painel administrativo</h1>
+      <p class="lead">Gestão de clínicas, usuários, agendamentos, regras PCD e notificações.</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="/admin/clinicas.html">Clínicas</a>
+        <a class="btn btn-light" href="/admin/usuarios.html">Usuários</a>
+        <a class="btn btn-light" href="/admin/agendamentos.html">Agendamentos</a>
+        <a class="btn btn-light" href="/admin/regras.html">Regras PCD</a>
+        <a class="btn btn-light" href="/admin/notificacoes.html">Notificações</a>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+    </section>
+  </main>
+</body>
+</html>
