@@ -1,9 +1,10 @@
 (function () {
-  const draft = SchedulingData.getDraft();
-  const sub = document.getElementById("sub");
+  const s = StorageLayer.read();
+  const draft = s.bookingDraft;
+
+  const summary = document.getElementById("summary");
   const dateSel = document.getElementById("date");
   const timeSel = document.getElementById("time");
-  const summary = document.getElementById("summary");
   const form = document.getElementById("dtForm");
 
   if (!draft) {
@@ -11,37 +12,40 @@
     return;
   }
 
-  sub.textContent = `Clínica: ${draft.clinicName}`;
+  // Disponibilidade simples (front-only)
+  const dates = SchedulingData?.getNextDates?.() || [
+    "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-09"
+  ];
+  const times = SchedulingData?.getDefaultTimes?.() || [
+    "08:00", "09:30", "11:00", "14:00", "15:30", "17:00"
+  ];
 
-  summary.innerHTML = `
-    <div class="summary-row"><strong>Clínica</strong><span>${draft.clinicName}</span></div>
-    <div class="summary-row"><strong>Modalidade</strong><span>${draft.modality}</span></div>
-    <div class="summary-row"><strong>Médico</strong><span>${draft.doctor}</span></div>
-    <div class="summary-row"><strong>Especialidade</strong><span>${draft.specialty}</span></div>
-  `;
+  dateSel.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join("");
+  timeSel.innerHTML = times.map(t => `<option value="${t}">${t}</option>`).join("");
 
-  const avail = SchedulingData.slots.filter(s => s.clinicId === draft.clinicId);
-  if (!avail.length) {
-    dateSel.innerHTML = `<option value="">Sem datas disponíveis</option>`;
-    timeSel.innerHTML = `<option value="">—</option>`;
-    return;
+  function renderSummary() {
+    if (!summary) return;
+    summary.innerHTML = `
+      <div><strong>Clínica:</strong> <span class="muted">${draft.clinic}</span></div>
+      <div><strong>Médico:</strong> <span class="muted">${draft.doctor || "A definir"}</span></div>
+      <div><strong>Especialidade:</strong> <span class="muted">${draft.specialty || "A definir"}</span></div>
+      <div><strong>Data/Hora:</strong> <span class="muted">${dateSel.value} • ${timeSel.value}</span></div>
+    `;
   }
 
-  dateSel.innerHTML = avail.map(a => `<option value="${a.date}">${a.date}</option>`).join("");
-
-  function fillTimes(date) {
-    const slot = avail.find(a => a.date === date) || avail[0];
-    timeSel.innerHTML = (slot?.times || []).map(t => `<option value="${t}">${t}</option>`).join("");
-  }
-
-  fillTimes(dateSel.value);
-  dateSel.addEventListener("change", () => fillTimes(dateSel.value));
+  dateSel.addEventListener("change", renderSummary);
+  timeSel.addEventListener("change", renderSummary);
+  renderSummary();
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const next = { ...draft, date: dateSel.value, time: timeSel.value };
-    SchedulingData.setDraft(next);
-
+    StorageLayer.patch({
+      bookingDraft: {
+        ...draft,
+        date: dateSel.value,
+        time: timeSel.value
+      }
+    });
     location.href = "/agendamento/prioridade.html";
   });
 })();

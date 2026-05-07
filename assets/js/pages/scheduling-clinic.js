@@ -1,6 +1,7 @@
 (function () {
-  const url = new URL(location.href);
-  const id = url.searchParams.get("id");
+  // Lê o ID selecionado (salvo na busca/resultados)
+  const s = StorageLayer.read();
+  const sel = s.selectedClinic || null;
 
   const title = document.getElementById("title");
   const subtitle = document.getElementById("subtitle");
@@ -8,57 +9,55 @@
   const acc = document.getElementById("acc");
   const docs = document.getElementById("docs");
   const specs = document.getElementById("specs");
-  const scheduleBtn = document.getElementById("scheduleBtn");
+  const btn = document.getElementById("scheduleBtn");
 
-  const clinic = SchedulingData.clinics.find(c => c.id === id);
+  const clinics = (s.clinicsCatalog || SchedulingData?.getClinics?.() || []);
+  const clinic = clinics.find(c => c.id === sel) || clinics[0];
+
   if (!clinic) {
-    title.textContent = "Clínica não encontrada";
-    subtitle.textContent = "Volte e refaça a busca.";
-    scheduleBtn.classList.add("btn-light");
-    scheduleBtn.textContent = "Voltar";
-    scheduleBtn.href = "/agendamento/busca.html";
+    if (title) title.textContent = "Clínica";
+    if (subtitle) subtitle.textContent = "Nenhuma clínica selecionada.";
+    if (btn) btn.setAttribute("href", "/agendamento/busca.html");
     return;
   }
 
-  title.textContent = clinic.name;
-  subtitle.textContent = `${clinic.address} • ${clinic.district} — ${clinic.city}`;
-
-  info.innerHTML = `
-    <div class="summary-row"><strong>Modalidade</strong><span>${clinic.type.includes("telemedicina") ? "Presencial e Telemedicina" : "Presencial"}</span></div>
-    <div class="summary-row"><strong>Endereço</strong><span>${clinic.address}</span></div>
-    <div class="summary-row"><strong>Bairro/Cidade</strong><span>${clinic.district} — ${clinic.city}</span></div>
-  `;
-
-  acc.innerHTML = clinic.accessibility.map(a => `<span class="pill">${a}</span>`).join("");
-  docs.innerHTML = clinic.doctors.map(d => `<span class="pill">${d}</span>`).join("");
-  specs.innerHTML = clinic.specialties.map(s => `<span class="pill">${s}</span>`).join("");
-
-  // Cria draft de agendamento ao clicar em Agendar
-  scheduleBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-
-    const state = StorageLayer.read();
-    const profile = state.profile || {};
-    const hasPCD = !!profile.disability;
-
-    SchedulingData.setDraft({
+  // Salva no storage o contexto do agendamento
+  StorageLayer.patch({
+    bookingDraft: {
       clinicId: clinic.id,
-      clinicName: clinic.name,
-      city: clinic.city,
-      district: clinic.district,
-      address: clinic.address,
-      // seleção inicial: primeira especialidade e primeiro médico
-      specialty: clinic.specialties[0] || "",
-      doctor: clinic.doctors[0] || "",
-      modality: clinic.type.includes("telemedicina") ? "Telemedicina" : "Presencial",
-      accessibilityFiltersFromSearch: (state.lastSearch?.accessibilityFilters || []),
-      pcdSuggested: hasPCD,
-      priorityPCD: false,
-      specialInfo: "",
+      clinic: clinic.name,
+      specialty: clinic.specialties?.[0] || "",
+      doctor: clinic.doctors?.[0] || "",
       date: "",
-      time: ""
-    });
-
-    location.href = "/agendamento/data-hora.html";
+      time: "",
+      priorityPCD: false,
+      specialInfo: ""
+    }
   });
+
+  if (title) title.textContent = clinic.name;
+  if (subtitle) subtitle.textContent = "Detalhes e acessibilidade.";
+
+  if (info) {
+    info.innerHTML = `
+      <div><strong>Endereço:</strong> <span class="muted">${clinic.address || "—"}</span></div>
+      <div><strong>Cidade:</strong> <span class="muted">${clinic.city || "—"}</span></div>
+      <div><strong>Telefone:</strong> <span class="muted">${clinic.phone || "—"}</span></div>
+    `;
+  }
+
+  function pillList(el, items) {
+    if (!el) return;
+    const arr = Array.isArray(items) ? items : [];
+    el.innerHTML = arr.length
+      ? arr.map(i => `<span class="pill">${i}</span>`).join("")
+      : `<span class="muted">Não informado</span>`;
+  }
+
+  pillList(acc, clinic.accessibility);
+  pillList(docs, clinic.doctors);
+  pillList(specs, clinic.specialties);
+
+  // Aqui é o principal: vai para escolher data/hora
+  if (btn) btn.setAttribute("href", "/agendamento/data-hora.html");
 })();

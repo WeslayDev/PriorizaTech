@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fila — Clínica</title>
+  <title>Fila de espera</title>
 
   <link rel="stylesheet" href="../../assets/css/global.css" />
   <link rel="stylesheet" href="../../assets/css/components.css" />
@@ -13,6 +13,8 @@
   <script defer src="../../assets/js/accessibility.js"></script>
   <script defer src="../../assets/js/nav.js"></script>
   <script defer src="../../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/clinic-guard.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
 
   <script defer src="../../assets/js/pages/clinic-data.js"></script>
   <script defer src="../../assets/js/pages/clinic-queue.js"></script>
@@ -23,14 +25,13 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Fluxo 05</span>
       <h1>Fila de espera</h1>
-      <p class="lead">Chamada prioritária PCD e organização do atendimento.</p>
+      <p class="lead">Organize a chamada e acompanhe o andamento dos pacientes.</p>
     </section>
 
     <section class="split">
       <article class="card">
-        <h2>Pacientes em espera</h2>
+        <h2>Pacientes</h2>
         <div id="queue"></div>
 
         <hr class="sep" />
@@ -41,15 +42,22 @@
       </article>
 
       <aside class="card">
-        <h2>Regras</h2>
+        <h2>Prioridade</h2>
         <div class="notice">
-          <strong>Prioridade PCD</strong>
+          <strong>Quando aplicável</strong>
           <p class="muted" style="margin:6px 0 0">
-            Se ativado, pacientes PCD são chamados antes dos demais (regras do estabelecimento).
+            Se configurado, o painel pode organizar a fila com prioridade para certos atendimentos.
           </p>
         </div>
       </aside>
     </section>
   </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
 </body>
 </html>

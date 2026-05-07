@@ -110,3 +110,39 @@ html[data-reduce-motion="true"] *{
   transition: none !important;
   scroll-behavior: auto !important;
 }
+
+/* ===== Modo Leitura (apoio para baixa visão / navegação mais clara) ===== */
+html[data-reading="true"]{
+  --bg: #f7fafc;
+}
+
+/* aumenta legibilidade e reduz distrações */
+html[data-reading="true"] body{
+  background: #f7fafc;
+}
+
+html[data-reading="true"] .container{
+  width: min(980px, calc(100% - 32px));
+}
+
+html[data-reading="true"] .card{
+  box-shadow: none;
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, .14);
+}
+
+html[data-reading="true"] p,
+html[data-reading="true"] li{
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+html[data-reading="true"] .nav a{
+  font-size: 1rem;
+}
+
+/* foco ainda mais evidente */
+html[data-reading="true"] :focus-visible{
+  outline-width: 4px;
+  outline-offset: 4px;
+}

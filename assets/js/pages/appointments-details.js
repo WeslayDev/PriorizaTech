@@ -1,46 +1,65 @@
 (function () {
   const summary = document.getElementById("summary");
-  const actions = document.getElementById("actions");
-  if (!summary || !actions) return;
+  if (!summary) return;
 
-  const url = new URL(location.href);
-  const id = url.searchParams.get("id");
+  const s0 = StorageLayer.read();
+  if (!Array.isArray(s0.appointments)) StorageLayer.patch({ appointments: [] });
 
-  const appts = SchedulingData.getAppointments();
-  const a = appts.find(x => x.id === id);
+  const params = new URLSearchParams(location.search);
+  const idFromUrl = params.get("id");
 
-  if (!a) {
-    summary.innerHTML = `<div class="notice notice-warn"><strong>Agendamento não encontrado.</strong></div>`;
-    actions.innerHTML = `<a class="btn btn-light" href="/meus-agendamentos/index.html">Voltar</a>`;
+  const s = StorageLayer.read();
+  const appts = Array.isArray(s.appointments) ? s.appointments : [];
+
+  // fallback: último confirmado
+  const id = idFromUrl || s.lastConfirmedAppointmentId || "";
+
+  // DEBUG VISÍVEL (para você ver o que está acontecendo)
+  const debugBox = `
+    <div class="notice" style="margin-bottom:12px">
+      <strong>Diagnóstico (temporário)</strong>
+      <p class="muted" style="margin:6px 0 0">
+        id na URL: <b>${idFromUrl || "—"}</b><br/>
+        lastConfirmedAppointmentId: <b>${s.lastConfirmedAppointmentId || "—"}</b><br/>
+        total appointments: <b>${appts.length}</b>
+      </p>
+    </div>
+  `;
+
+  if (!id) {
+    summary.innerHTML = debugBox + `
+      <div class="notice">
+        <strong>Abra um agendamento pela lista.</strong>
+        <p class="muted" style="margin:6px 0 0">
+          Volte para <a href="/meus-agendamentos/index.html">Meus agendamentos</a>.
+        </p>
+      </div>
+    `;
     return;
   }
 
-  summary.innerHTML = `
-    <div class="summary-row"><strong>Clínica</strong><span>${a.clinic}</span></div>
-    <div class="summary-row"><strong>Data/Hora</strong><span>${a.date} • ${a.time}</span></div>
-    <div class="summary-row"><strong>Modalidade</strong><span>${a.modality || "Presencial"}</span></div>
-    <div class="summary-row"><strong>Especialidade</strong><span>${a.specialty || "Consulta"}</span></div>
-    <div class="summary-row"><strong>Médico</strong><span>${a.doctor || "-"}</span></div>
-    <div class="summary-row"><strong>Prioridade PCD</strong><span>${a.priorityPCD ? "Ativada" : "Não"}</span></div>
-    ${a.specialInfo ? `<div class="summary-row"><strong>Info especiais</strong><span>${a.specialInfo}</span></div>` : ``}
-    <div class="summary-row"><strong>Status</strong><span>${a.status}</span></div>
+  const a = appts.find(x => x.id === id);
+
+  if (!a) {
+    summary.innerHTML = debugBox + `
+      <div class="notice">
+        <strong>Agendamento não encontrado.</strong>
+        <p class="muted" style="margin:6px 0 0">
+          O ID não bate com o que está salvo no storage.
+        </p>
+        <div class="muted" style="margin-top:8px"><b>ID:</b> ${id}</div>
+      </div>
+    `;
+    return;
+  }
+
+  summary.innerHTML = debugBox + `
+    <div><strong>Clínica:</strong> <span class="muted">${a.clinic}</span></div>
+    <div><strong>Data/Hora:</strong> <span class="muted">${a.date} • ${a.time}</span></div>
+    <div><strong>Especialidade:</strong> <span class="muted">${a.specialty || "—"}</span></div>
+    <div><strong>Médico:</strong> <span class="muted">${a.doctor || "—"}</span></div>
+    <div><strong>Prioridade:</strong> <span class="muted">${a.priorityPCD ? "Ativada" : "Não"}</span></div>
+    <div><strong>Status:</strong> <span class="muted">${a.status}</span></div>
+    <div><strong>Informações:</strong> <span class="muted">${a.specialInfo || "—"}</span></div>
   `;
-
-  const canEdit = a.status === "upcoming";
-
-  actions.innerHTML = `
-    <a class="btn btn-light" href="/meus-agendamentos/index.html">Voltar</a>
-    ${canEdit ? `<a class="btn btn-primary" href="/meus-agendamentos/reagendar.html?id=${encodeURIComponent(a.id)}">Reagendar</a>` : ``}
-    ${canEdit ? `<a class="btn btn-danger" href="/meus-agendamentos/cancelar-motivo.html?id=${encodeURIComponent(a.id)}">Cancelar</a>` : ``}
-    <button class="btn btn-light" type="button" id="calendarBtn">Adicionar ao calendário</button>
-    <button class="btn btn-light" type="button" id="shareBtn">Compartilhar com cuidador</button>
-  `;
-
-  document.getElementById("calendarBtn")?.addEventListener("click", () => {
-    alert("Ação front-end: aqui o backend pode gerar .ics / integração calendário.");
-  });
-
-  document.getElementById("shareBtn")?.addEventListener("click", () => {
-    alert("Ação front-end: aqui o backend pode enviar link/QR para cuidador.");
-  });
 })();

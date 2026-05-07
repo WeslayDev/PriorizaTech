@@ -13,9 +13,11 @@
     const res = await Api.post("/auth/login", payload);
     if (!res.ok) return;
 
-    // regra front-only para admin:
-    // - qualquer email que termine com @admin.com vira role=admin
-    const role = payload.email.toLowerCase().endsWith("@admin.com") ? "admin" : "user";
+    const email = payload.email.toLowerCase();
+
+    let role = "user";
+    if (email.endsWith("@admin.com")) role = "admin";
+    else if (email.endsWith("@clinic.com")) role = "clinic";
 
     StorageLayer.patch({
       auth: {
@@ -29,7 +31,17 @@
       }
     });
 
-    // Admin vai para o painel admin, usuário vai para buscar
-    location.href = role === "admin" ? "/admin/index.html" : "/agendamento/dashboard.html";
+    const s = StorageLayer.read();
+    const redirectTo = s.postAuthRedirect;
+    if (redirectTo) {
+      StorageLayer.patch({ postAuthRedirect: null });
+      location.href = redirectTo;
+      return;
+    }
+
+    // fallback
+    if (role === "admin") location.href = "/admin/index.html";
+    else if (role === "clinic") location.href = "/clinica/painel/dashboard.html";
+    else location.href = "/agendamento/dashboard.html";
   });
 })();

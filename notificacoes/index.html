@@ -13,6 +13,7 @@
   <script defer src="../assets/js/accessibility.js"></script>
   <script defer src="../assets/js/nav.js"></script>
   <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../assets/js/pages/guard-patient.js"></script>
 
   <script defer src="../assets/js/pages/notifications-settings.js"></script>
 </head>
@@ -28,13 +29,13 @@
 
     <section class="card">
       <div class="actions">
-        <a class="btn btn-light" href="/notificacoes/timeline.html">Ver timeline</a>
-        <a class="btn btn-light" href="/notificacoes/mapa.html">Visão geral</a>
+        <a class="btn btn-light" href="/notificacoes/timeline.html">Ver lembretes</a>
+        <a class="btn btn-light" href="/notificacoes/ajuda.html">Como funciona</a>
       </div>
 
       <hr class="sep" />
 
-      <form class="form" id="nForm">
+      <form class="form" id="nForm" aria-label="Preferências de notificação">
         <div class="cards">
           <div class="channel">
             <div>
@@ -77,6 +78,13 @@
           </div>
         </div>
 
+        <div class="callout">
+          <strong>Dica</strong>
+          <p class="muted" style="margin:6px 0 0">
+            Você pode ajustar as notificações a qualquer momento.
+          </p>
+        </div>
+
         <div class="actions" style="margin-top:12px">
           <button class="btn btn-primary" type="submit">Salvar</button>
           <a class="btn btn-light" href="/index.html">Voltar</a>
@@ -85,9 +93,9 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Rodapé">
     <div class="container footer-inner">
-      <small class="muted">© PCD Saúde</small>
+      <small class="muted">© PriorizaTech</small>
       <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
     </div>
   </footer>

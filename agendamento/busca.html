@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Buscar consulta — Busca</title>
+  <title>Buscar consulta</title>
 
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
@@ -13,6 +13,8 @@
   <script defer src="../assets/js/accessibility.js"></script>
   <script defer src="../assets/js/nav.js"></script>
   <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../assets/js/pages/auth-guard.js"></script>
+  <script defer src="../assets/js/pages/guard-patient.js"></script>
 
   <script defer src="../assets/js/pages/auth-session.js"></script>
   <script defer src="../assets/js/pages/auth-ui.js"></script>
@@ -26,14 +28,13 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Fluxo 03</span>
-      <h1>Buscar</h1>
+      <h1>Buscar consulta</h1>
       <p class="lead">Preencha como deseja buscar e aplique filtros de acessibilidade.</p>
     </section>
 
     <section class="grid grid-2">
       <article class="card">
-        <h2>Modo de busca</h2>
+        <h2>Como deseja buscar?</h2>
         <form class="form" id="searchForm">
           <div class="field">
             <label for="mode">Buscar por</label>
@@ -46,9 +47,9 @@
           </div>
 
           <div class="field" id="qField">
-            <label for="q">Termo</label>
+            <label for="q">Termo (opcional)</label>
             <input class="input" id="q" name="q" placeholder="Ex.: cardiologia, Dra. Ana, Centro..." />
-            <div class="hint" id="qHint">Dica: você pode deixar em branco e ver todos.</div>
+            <div class="hint" id="qHint">Você pode deixar em branco para ver todas as opções.</div>
           </div>
 
           <div class="actions">
@@ -59,8 +60,8 @@
       </article>
 
       <aside class="card">
-        <h2>Filtros de acessibilidade da clínica</h2>
-        <p class="muted">Selecione os itens necessários para sua consulta.</p>
+        <h2>Filtros de acessibilidade</h2>
+        <p class="muted">Selecione itens essenciais para o seu atendimento.</p>
 
         <div class="chips" id="accFilters" aria-label="Filtros de acessibilidade">
           <label class="chip"><input type="checkbox" value="Rampa/Elevador"> Rampa/Elevador</label>
@@ -68,25 +69,23 @@
           <label class="chip"><input type="checkbox" value="Vaga PCD"> Vaga PCD</label>
           <label class="chip"><input type="checkbox" value="Intérprete Libras"> Intérprete Libras</label>
           <label class="chip"><input type="checkbox" value="Equipamentos Adapt."> Equipamentos Adapt.</label>
-          <label class="chip"><input type="checkbox" value="Atend. Prioritário"> Atend. Prioritário</label>
+          <label class="chip"><input type="checkbox" value="Atend. Prioritário"> Atendimento prioritário</label>
         </div>
 
-        <hr class="sep" />
-
-        <div class="notice">
-          <strong>Prioridade PCD</strong>
+        <div class="callout">
+          <strong>Prioridade</strong>
           <p class="muted" style="margin:6px 0 0">
-            Se o seu perfil PCD estiver definido, o site sugere prioridade no agendamento.
+            Se você configurou seu perfil, podemos sugerir prioridade quando aplicável.
           </p>
         </div>
       </aside>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Rodapé">
     <div class="container footer-inner">
-      <small class="muted">Fluxo 03 — Etapa 1 (Busca)</small>
-      <small class="muted">PCD Saúde</small>
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
     </div>
   </footer>
 </body>

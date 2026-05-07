@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Área da Clínica — Etapa 4</title>
+  <title>Área da Clínica — Agenda</title>
 
   <link rel="stylesheet" href="../../assets/css/global.css" />
   <link rel="stylesheet" href="../../assets/css/components.css" />
@@ -13,6 +13,8 @@
   <script defer src="../../assets/js/accessibility.js"></script>
   <script defer src="../../assets/js/nav.js"></script>
   <script defer src="../../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/clinic-guard.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
 
   <script defer src="../../assets/js/pages/clinic-data.js"></script>
   <script defer src="../../assets/js/pages/clinic-onboarding-step4.js"></script>
@@ -23,16 +25,15 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Fluxo 05</span>
-      <h1>Configurar agenda</h1>
-      <p class="lead">Etapa 4/6 — Ajustes básicos de atendimento</p>
+      <h1>Agenda</h1>
+      <p class="lead">Defina um horário padrão de funcionamento e atendimento.</p>
 
-      <div class="stepbar">
-        <div class="step-pill"><span class="dot">1</span> Clínica</div>
+      <div class="stepbar" aria-label="Progresso de configuração da clínica">
+        <div class="step-pill"><span class="dot">1</span> Cadastro</div>
         <div class="step-pill"><span class="dot">2</span> Acessibilidade</div>
         <div class="step-pill"><span class="dot">3</span> Equipe</div>
         <div class="step-pill" data-active="true"><span class="dot">4</span> Agenda</div>
-        <div class="step-pill"><span class="dot">5</span> Verificação</div>
+        <div class="step-pill"><span class="dot">5</span> Revisão</div>
         <div class="step-pill"><span class="dot">6</span> Ativar</div>
       </div>
     </section>
@@ -41,17 +42,19 @@
       <article class="card">
         <form class="form" id="f4">
           <div class="field">
-            <label for="open">Horário de abertura</label>
+            <label for="open">Abertura</label>
             <input class="input" id="open" name="open" type="time" required />
           </div>
+
           <div class="field">
-            <label for="close">Horário de fechamento</label>
+            <label for="close">Fechamento</label>
             <input class="input" id="close" name="close" type="time" required />
           </div>
+
           <div class="field">
             <label>
               <input type="checkbox" name="pcdPriority" />
-              Ativar chamada prioritária PCD no painel
+              Habilitar chamada prioritária no painel (quando aplicável)
             </label>
           </div>
 
@@ -63,15 +66,22 @@
       </article>
 
       <aside class="card">
-        <h2>Como vai funcionar</h2>
+        <h2>Como funciona</h2>
         <div class="notice">
-          <strong>Painel da clínica</strong>
+          <strong>Painel diário</strong>
           <p class="muted" style="margin:6px 0 0">
-            Depois de ativar, você terá um painel com fila de espera e próximos atendimentos.
+            Após ativar, você terá fila de espera, próximos atendimentos e métricas.
           </p>
         </div>
       </aside>
     </section>
   </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
 </body>
 </html>

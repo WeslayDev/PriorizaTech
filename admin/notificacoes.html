@@ -13,10 +13,10 @@
   <script defer src="../assets/js/accessibility.js"></script>
   <script defer src="../assets/js/nav.js"></script>
   <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
 
   <script defer src="../assets/js/pages/admin-guard.js"></script>
   <script defer src="../assets/js/pages/admin-data.js"></script>
-
   <script defer src="../assets/js/pages/admin-notifications.js"></script>
 </head>
 <body>
@@ -25,9 +25,9 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Admin</span>
-      <h1>Notificações — Canais & Templates</h1>
-      <p class="lead">Configure mensagens padrão por canal.</p>
+      <span class="badge">Administração</span>
+      <h1>Notificações</h1>
+      <p class="lead">Defina mensagens padrão por canal e ative/desative o envio.</p>
     </section>
 
     <section class="card">
@@ -41,7 +41,7 @@
               <input class="input" name="emailSubject" />
             </div>
             <div class="field">
-              <label>Corpo</label>
+              <label>Mensagem</label>
               <textarea class="textarea" name="emailBody"></textarea>
             </div>
           </div>
@@ -90,12 +90,19 @@
       </form>
 
       <div class="notice" style="margin-top:12px">
-        <strong>Variáveis disponíveis</strong>
+        <strong>Variáveis</strong>
         <p class="muted" style="margin:6px 0 0">
           {NOME}, {DATA}, {HORA}, {CLINICA}
         </p>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
 </body>
 </html>

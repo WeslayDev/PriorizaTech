@@ -7,11 +7,15 @@
 
   <link rel="stylesheet" href="assets/css/global.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
+  <!-- NOVO: CSS do banner -->
+  <link rel="stylesheet" href="assets/css/pages/home-ad.css" />
 
   <script defer src="assets/js/storage.js"></script>
   <script defer src="assets/js/accessibility.js"></script>
   <script defer src="assets/js/nav.js"></script>
   <script defer src="assets/js/app-init.js"></script>
+
+  <script defer src="assets/js/pages/home-visibility.js"></script>
 
   <style>
     /* Home styles locais (pode virar um arquivo depois) */
@@ -85,19 +89,52 @@
   <header class="site-header" data-site-header></header>
 
   <main id="conteudo" class="container">
+
+    <!-- BANNER (propaganda) - só para guest e user -->
+    <section class="home-ad" data-home-ad aria-label="Banner PriorizaTech">
+      <div class="home-ad__media" role="img" aria-label="PriorizaTech: acessibilidade e prioridade no agendamento de consultas">
+        <div class="home-ad__overlay" aria-hidden="true"></div>
+
+        <div class="home-ad__content">
+          <span class="home-ad__badge">PriorizaTech • saúde acessível</span>
+          <h2 class="home-ad__title">Acessibilidade e prioridade no agendamento, do jeito certo</h2>
+          <p class="home-ad__subtitle">
+            Encontre clínicas com recursos reais de acessibilidade, filtros inteligentes e opções como telemedicina — com uma experiência clara do início ao fim.
+          </p>
+
+          <div class="home-ad__pills" aria-label="Destaques do PriorizaTech">
+            <span class="home-ad__pill">Filtros PCD</span>
+            <span class="home-ad__pill">Libras</span>
+            <span class="home-ad__pill">Acessibilidade</span>
+            <span class="home-ad__pill">Telemedicina</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="hero-grid">
         <div>
           <span class="badge">Saúde com acessibilidade</span>
+
           <h1>Encontre e agende consultas com suporte a PCD</h1>
+
           <p class="lead">
             Uma experiência clara, com filtros de acessibilidade e prioridade quando necessário.
           </p>
 
-          <div class="actions" style="margin-top:14px">
-            <a class="btn btn-primary" href="/agendamento/dashboard.html">Buscar consulta</a>
+          <!-- AÇÕES do paciente -->
+          <div class="actions" style="margin-top:14px" data-home-patient>
+            <a class="btn btn-primary" href="/agendamento/dashboard.html">Agendar consulta</a>
             <a class="btn btn-light" href="/onboarding/detect.html">Configurar acessibilidade</a>
-            <a class="btn btn-ghost" href="/auth/register-step1.html">Criar conta</a>
+            <a class="btn btn-ghost" href="/auth/register-step1.html" data-hide-when-logged>Criar conta</a>
+          </div>
+
+          <!-- AÇÕES da clínica -->
+          <div class="actions" style="margin-top:14px" data-home-clinic hidden>
+            <a class="btn btn-primary" href="/clinica/painel/dashboard.html">Abrir painel da clínica</a>
+            <a class="btn btn-light" href="/clinica/painel/cadastro.html">Cadastro</a>
+            <a class="btn btn-light" href="/onboarding/detect.html">Acessibilidade</a>
           </div>
 
           <div class="hero-bullets">
@@ -126,7 +163,8 @@
         </div>
 
         <aside class="quick">
-          <div class="quick-card">
+          <!-- cards do paciente -->
+          <div class="quick-card" data-home-patient>
             <h2>Área do paciente</h2>
             <p>Veja próximas consultas, histórico e cancelamentos.</p>
             <div class="actions">
@@ -134,7 +172,7 @@
             </div>
           </div>
 
-          <div class="quick-card">
+          <div class="quick-card" data-home-patient>
             <h2>Notificações</h2>
             <p>Escolha canais e visualize a timeline de lembretes.</p>
             <div class="actions">
@@ -142,11 +180,12 @@
             </div>
           </div>
 
-          <div class="quick-card">
-            <h2>Sou uma clínica</h2>
-            <p>Configure recursos e acesse o painel de atendimento.</p>
+          <!-- card da clínica -->
+          <div class="quick-card" data-home-clinic hidden>
+            <h2>Área da clínica</h2>
+            <p>Gerencie profissionais, especialidades e atendimentos.</p>
             <div class="actions">
-              <a class="btn btn-light" href="/clinica/onboarding/step1.html">Área da clínica</a>
+              <a class="btn btn-light" href="/clinica/painel/dashboard.html">Abrir</a>
             </div>
           </div>
         </aside>

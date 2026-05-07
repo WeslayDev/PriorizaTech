@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Criar conta — Etapa 6</title>
+  <title>Criar conta — Verificação</title>
 
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
@@ -24,14 +24,13 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Fluxo 02</span>
-      <h1>Criar conta</h1>
-      <p class="lead">Etapa 6/6 — Verificação</p>
+      <h1>Verificação</h1>
+      <p class="lead">Confirme seu email ou telefone para concluir o cadastro.</p>
 
       <div class="stepbar">
         <div class="step-pill"><span class="dot">1</span> Dados</div>
-        <div class="step-pill"><span class="dot">2</span> Deficiência</div>
-        <div class="step-pill"><span class="dot">3</span> Necessidades</div>
+        <div class="step-pill"><span class="dot">2</span> Perfil</div>
+        <div class="step-pill"><span class="dot">3</span> Preferências</div>
         <div class="step-pill"><span class="dot">4</span> Endereço</div>
         <div class="step-pill"><span class="dot">5</span> Segurança</div>
         <div class="step-pill" data-active="true"><span class="dot">6</span> Verificação</div>
@@ -40,7 +39,7 @@
 
     <section class="auth-wrap">
       <article class="card">
-        <h2>Confirme sua conta</h2>
+        <h2>Confirmar</h2>
 
         <form class="form" id="otpForm">
           <div class="field">
@@ -59,39 +58,28 @@
           <div class="field">
             <label for="otp">Código</label>
             <input class="input" id="otp" name="otp" inputmode="numeric" placeholder="000000" required />
-            <div class="hint">No front-end, qualquer código funciona. No backend você valida de verdade.</div>
           </div>
 
           <div class="actions">
-            <button class="btn btn-primary" type="submit">Finalizar cadastro</button>
+            <button class="btn btn-primary" type="submit">Concluir cadastro</button>
             <button class="btn btn-light" type="button" id="resendBtn">Reenviar</button>
           </div>
         </form>
       </article>
 
       <aside class="card">
-        <h2>Pronto para o backend</h2>
+        <h2>Quase lá</h2>
         <p class="muted">
-          Endpoints sugeridos:
+          Depois de concluir, você poderá buscar clínicas e agendar sua consulta.
         </p>
-        <ul class="muted">
-          <li><code>POST /api/auth/register</code></li>
-          <li><code>POST /api/auth/verify-otp</code></li>
-          <li><code>POST /api/auth/login</code></li>
-        </ul>
-        <div class="callout">
-          <p style="margin:0">
-            Quando o backend estiver pronto, este passo vira verificação real.
-          </p>
-        </div>
       </aside>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Rodapé">
     <div class="container footer-inner">
-      <small class="muted">Fluxo 02 — Cadastro (Etapa 6)</small>
-      <small class="muted">PCD Saúde</small>
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
     </div>
   </footer>
 </body>

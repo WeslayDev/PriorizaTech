@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fluxo de atendimento — Clínica</title>
+  <title>Atendimento</title>
 
   <link rel="stylesheet" href="../../assets/css/global.css" />
   <link rel="stylesheet" href="../../assets/css/components.css" />
@@ -13,6 +13,8 @@
   <script defer src="../../assets/js/accessibility.js"></script>
   <script defer src="../../assets/js/nav.js"></script>
   <script defer src="../../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/clinic-guard.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
 
   <script defer src="../../assets/js/pages/clinic-data.js"></script>
   <script defer src="../../assets/js/pages/clinic-careflow.js"></script>
@@ -23,56 +25,63 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Fluxo 05</span>
-      <h1>Fluxo de atendimento na clínica</h1>
-      <p class="lead">Acompanhe as etapas do atendimento (modelo do seu fluxo).</p>
+      <h1>Atendimento</h1>
+      <p class="lead">Acompanhe etapas do atendimento e registre atualizações.</p>
     </section>
 
     <section class="card">
-      <div class="pills">
-        <span class="pill pill-strong">1) Chegada</span>
-        <span class="pill pill-strong">2) Triagem PCD</span>
-        <span class="pill pill-strong">3) Chamada Prioritária</span>
-        <span class="pill pill-strong">4) Consulta</span>
-        <span class="pill pill-strong">5) Docs/Receitas Digitais</span>
-        <span class="pill pill-strong">6) Avaliação do Paciente</span>
+      <div class="pills" aria-label="Etapas do atendimento">
+        <span class="pill pill-strong">Chegada</span>
+        <span class="pill pill-strong">Triagem</span>
+        <span class="pill pill-strong">Chamada</span>
+        <span class="pill pill-strong">Consulta</span>
+        <span class="pill pill-strong">Documentos</span>
+        <span class="pill pill-strong">Avaliação</span>
       </div>
 
       <hr class="sep" />
 
       <div class="split">
         <article class="card" style="box-shadow:none">
-          <h2>Registrar um atendimento (simples)</h2>
+          <h2>Registrar atualização</h2>
           <form class="form" id="f">
             <div class="field">
               <label for="patient">Paciente</label>
               <input class="input" id="patient" name="patient" placeholder="Nome do paciente" required />
             </div>
+
             <div class="field">
-              <label for="stage">Etapa atual</label>
+              <label for="stage">Etapa</label>
               <select class="select" id="stage" name="stage">
                 <option value="chegada">Chegada</option>
-                <option value="triagem">Triagem PCD</option>
-                <option value="chamada">Chamada Prioritária</option>
-                <option value="consulta">Consulta Realizada</option>
-                <option value="docs">Docs/Receitas Digitais</option>
+                <option value="triagem">Triagem</option>
+                <option value="chamada">Chamada</option>
+                <option value="consulta">Consulta</option>
+                <option value="docs">Documentos</option>
                 <option value="avaliacao">Avaliação</option>
               </select>
             </div>
 
             <div class="actions">
               <button class="btn btn-primary" type="submit">Salvar</button>
-              <a class="btn btn-light" href="/clinica/painel/index.html">Voltar ao painel</a>
+              <a class="btn btn-light" href="/clinica/painel/index.html">Voltar</a>
             </div>
           </form>
         </article>
 
         <aside class="card">
-          <h2>Atendimentos recentes</h2>
+          <h2>Atualizações recentes</h2>
           <div id="recent"></div>
         </aside>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
 </body>
 </html>

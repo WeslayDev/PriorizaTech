@@ -13,8 +13,12 @@
   <script defer src="../assets/js/accessibility.js"></script>
   <script defer src="../assets/js/nav.js"></script>
   <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../assets/js/pages/guard-patient.js"></script>
 
+  <!-- IMPORTANTE: DB e utilitários do agendamento -->
   <script defer src="../assets/js/pages/scheduling-data.js"></script>
+
+  <!-- Lista de agendamentos -->
   <script defer src="../assets/js/pages/appointments-index.js"></script>
 </head>
 <body>
@@ -28,26 +32,26 @@
     </section>
 
     <section class="card">
-      <div class="section-title">
+      <div class="section-title" style="display:flex; align-items:center; justify-content:space-between; gap:12px">
         <h2 style="margin:0">Consultas</h2>
-        <div class="header-actions">
-          <a class="btn btn-light" href="/agendamento/dashboard.html">Buscar nova consulta</a>
+        <div class="actions" style="margin:0">
+          <a class="btn btn-primary" href="/agendamento/dashboard.html">Agendar consulta</a>
         </div>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Filtros de agendamentos">
+      <div class="tabs" role="tablist" aria-label="Filtros de agendamentos" style="margin-top:10px">
         <button class="tab" role="tab" data-tab="upcoming" data-active="true">Próximas</button>
         <button class="tab" role="tab" data-tab="done">Histórico</button>
         <button class="tab" role="tab" data-tab="canceled">Canceladas/Faltas</button>
       </div>
 
-      <div class="list" id="list" aria-live="polite"></div>
+      <div class="list" id="list" aria-live="polite" style="margin-top:12px"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Rodapé">
     <div class="container footer-inner">
-      <small class="muted">© PCD Saúde</small>
+      <small class="muted">© PriorizaTech</small>
       <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
     </div>
   </footer>

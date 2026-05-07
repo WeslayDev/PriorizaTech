@@ -1,65 +1,65 @@
 (function () {
+  // garante array
+  const s0 = StorageLayer.read();
+  if (!Array.isArray(s0.appointments)) StorageLayer.patch({ appointments: [] });
+
   const list = document.getElementById("list");
-  const tabs = document.querySelectorAll(".tab");
-  if (!list || !tabs.length) return;
+  const tabs = document.querySelectorAll("[data-tab]");
+  if (!list) return;
 
-  SchedulingData.ensureSeedAppointments();
-
-  function setActive(tabKey) {
-    tabs.forEach(t => t.dataset.active = (t.getAttribute("data-tab") === tabKey) ? "true" : "false");
-    render(tabKey);
+  function getActiveTab() {
+    const btn = document.querySelector("[data-tab][data-active='true']");
+    return btn?.getAttribute("data-tab") || "upcoming";
   }
-
-  function mapStatus(tabKey) {
-    if (tabKey === "upcoming") return "upcoming";
-    if (tabKey === "done") return "done";
-    if (tabKey === "canceled") return "canceled";
+  function tabToStatus(tab) {
+    if (tab === "upcoming") return "upcoming";
+    if (tab === "done") return "done";
+    if (tab === "canceled") return "canceled";
     return "upcoming";
   }
 
-  function render(tabKey) {
-    const status = mapStatus(tabKey);
-    const appts = SchedulingData.getAppointments().filter(a => a.status === status);
+  function render() {
+    const s = StorageLayer.read();
+    const appts = Array.isArray(s.appointments) ? s.appointments : [];
+    const status = tabToStatus(getActiveTab());
 
-    if (!appts.length) {
+    const items = appts.filter(a => a.status === status);
+
+    if (!items.length) {
       list.innerHTML = `
         <div class="notice">
-          <strong>Nenhum agendamento aqui ainda.</strong>
+          <strong>Nenhum agendamento aqui.</strong>
           <p class="muted" style="margin:6px 0 0">
-            Vá em “Buscar” para marcar uma consulta.
+            ${status === "upcoming" ? `Que tal <a href="/agendamento/dashboard.html">agendar uma consulta</a>?` : `Assim que houver itens, eles aparecerão aqui.`}
           </p>
         </div>
       `;
       return;
     }
 
-    list.innerHTML = "";
-    appts.forEach(a => {
-      const el = document.createElement("div");
-      el.className = "item";
-      el.innerHTML = `
-        <div class="item-head">
-          <div>
-            <h3>${a.clinic}</h3>
-            <div class="meta">${a.date} • ${a.time} • ${a.modality || "Presencial"}</div>
-            <div class="pills">
-              <span class="pill pill-strong">${a.specialty || "Consulta"}</span>
-              <span class="pill">${a.doctor || "Profissional"}</span>
-              ${a.priorityPCD ? `<span class="pill pill-strong">Prioridade PCD</span>` : ``}
-            </div>
-          </div>
-          <div class="header-actions">
-            <a class="btn btn-primary" href="/meus-agendamentos/detalhes.html?id=${encodeURIComponent(a.id)}">Ver detalhes</a>
-          </div>
+    list.innerHTML = items.map(a => `
+      <div class="list-item" style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px">
+        <div>
+          <b>${a.clinic || "Clínica"}</b>
+          <div class="muted">${a.date || "—"} • ${a.time || "—"}</div>
+          <div class="muted">${a.specialty || "—"}${a.doctor ? ` • ${a.doctor}` : ""}</div>
         </div>
-      `;
-      list.appendChild(el);
-    });
+
+        <div class="actions" style="margin:0">
+          <!-- RELATIVO: garante que vai para /meus-agendamentos/detalhe.html -->
+          <a class="btn btn-light" href="detalhe.html?id=${encodeURIComponent(a.id)}">Detalhes</a>
+        </div>
+      </div>
+    `).join("");
   }
 
-  tabs.forEach(btn => {
-    btn.addEventListener("click", () => setActive(btn.getAttribute("data-tab")));
+  tabs.forEach(t => {
+    t.addEventListener("click", () => {
+      tabs.forEach(x => x.removeAttribute("data-active"));
+      t.setAttribute("data-active", "true");
+      render();
+    });
   });
 
-  setActive("upcoming");
+  render();
 })();

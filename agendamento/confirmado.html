@@ -13,6 +13,8 @@
   <script defer src="../assets/js/accessibility.js"></script>
   <script defer src="../assets/js/nav.js"></script>
   <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../assets/js/pages/auth-guard.js"></script>
+  <script defer src="../assets/js/pages/guard-patient.js"></script>
 
   <script defer src="../assets/js/pages/scheduling-data.js"></script>
   <script defer src="../assets/js/pages/scheduling-confirmed.js"></script>
@@ -23,14 +25,13 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Fluxo 03</span>
       <h1>Agendamento confirmado</h1>
       <p class="lead">Seu horário foi reservado. Você pode gerenciar em “Meus agendamentos”.</p>
     </section>
 
     <section class="grid grid-2">
       <article class="card">
-        <h2>Resumo do agendamento</h2>
+        <h2>Resumo</h2>
         <div class="summary" id="summary"></div>
 
         <hr class="sep" />
@@ -44,25 +45,25 @@
       <aside class="card">
         <h2>Próximos passos</h2>
         <div class="notice notice-ok">
-          <strong>Prioridade</strong>
+          <strong>Lembretes</strong>
           <p class="muted" style="margin:6px 0 0">
-            Se prioridade PCD estiver ativada, a clínica pode aplicar regras internas de atendimento.
+            Você pode configurar seus canais em “Notificações”.
           </p>
         </div>
 
         <div class="callout">
           <p style="margin:0">
-            No backend, este passo chamaria <code>POST /api/appointments</code>.
+            Confira sua consulta e, se precisar, reagende ou cancele com antecedência.
           </p>
         </div>
       </aside>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Rodapé">
     <div class="container footer-inner">
-      <small class="muted">Fluxo 03 — Etapa 7 (Confirmado)</small>
-      <small class="muted">PCD Saúde</small>
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
     </div>
   </footer>
 </body>

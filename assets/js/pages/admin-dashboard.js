@@ -1,25 +1,58 @@
 (function () {
-  AdminData.ensureSeed();
-  SchedulingData?.ensureSeedAppointments?.();
+  SchedulingData.seedDbIfMissing();
 
-  const kpis = document.getElementById("kpis");
-  if (!kpis) return;
+  const db = SchedulingData.getDb();
 
-  const clinics = AdminData.listClinics();
-  const users = AdminData.listUsers();
-  const appts = (StorageLayer.read().appointments || []);
-  const pendingClinics = clinics.filter(c => c.status === "pending").length;
-  const activeClinics = clinics.filter(c => c.active).length;
-  const upcoming = appts.filter(a => a.status === "upcoming").length;
+  // Clínicas
+  const clinics = Array.isArray(db.clinics) ? db.clinics : [];
+  const clinicsCount = document.getElementById("clinicsCount");
+  const clinicsList = document.getElementById("clinicsList");
 
-  kpis.innerHTML = `
-    <div class="kpi"><b>${users.length}</b><span>Usuários cadastrados</span></div>
-    <div class="kpi"><b>${clinics.length}</b><span>Clínicas</span></div>
-    <div class="kpi"><b>${activeClinics}</b><span>Clínicas ativas</span></div>
-    <div class="kpi"><b>${pendingClinics}</b><span>Clínicas pendentes</span></div>
-    <div class="kpi"><b>${appts.length}</b><span>Agendamentos totais</span></div>
-    <div class="kpi"><b>${upcoming}</b><span>Próximas consultas</span></div>
-    <div class="kpi"><b>PCD</b><span>Regras configuráveis</span></div>
-    <div class="kpi"><b>Multi</b><span>Canais de notificação</span></div>
-  `;
+  if (clinicsCount) clinicsCount.textContent = `${clinics.length}`;
+
+  if (clinicsList) {
+    clinicsList.innerHTML = clinics.length
+      ? clinics.map(c => `
+        <div class="list-item">
+          <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start">
+            <div>
+              <b>${c.name}</b>
+              <div class="muted">${c.city} • ${c.district}</div>
+              <div class="muted">${c.address}</div>
+              <div class="muted">Telefone: ${c.phone || "—"}</div>
+              <div class="muted">Telemedicina: ${c.telemedicine ? "Sim" : "Não"}</div>
+              <div class="muted">Ativa: ${c.active === false ? "Não" : "Sim"}</div>
+              <div class="muted"><b>Especialidades:</b> ${(c.specialties || []).join(", ") || "—"}</div>
+              <div class="muted"><b>Médicos:</b> ${(c.doctors || []).join(", ") || "—"}</div>
+              <div class="muted"><b>Acessibilidade:</b> ${(c.accessibility || []).join(", ") || "—"}</div>
+              <div class="muted"><b>ID:</b> ${c.id}</div>
+            </div>
+          </div>
+        </div>
+      `).join("")
+      : `<div class="muted">Nenhuma clínica cadastrada.</div>`;
+  }
+
+  // Usuários (mock)
+  const users = Array.isArray(db.users) ? db.users : [];
+  const usersCount = document.getElementById("usersCount");
+  const usersList = document.getElementById("usersList");
+
+  if (usersCount) usersCount.textContent = `${users.length}`;
+
+  if (usersList) {
+    usersList.innerHTML = users.length
+      ? users.map(u => `
+        <div class="list-item" style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start">
+          <div>
+            <b>${u.name || "Usuário"}</b>
+            <div class="muted">${u.email}</div>
+            <div class="muted">Role: ${u.role}</div>
+            <div class="muted">Ativo: ${u.active === false ? "Não" : "Sim"}</div>
+            <div class="muted"><b>ID:</b> ${u.id || "—"}</div>
+          </div>
+        </div>
+      `).join("")
+      : `<div class="muted">Nenhum usuário cadastrado.</div>`;
+  }
 })();

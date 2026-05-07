@@ -13,10 +13,10 @@
   <script defer src="../assets/js/accessibility.js"></script>
   <script defer src="../assets/js/nav.js"></script>
   <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
 
   <script defer src="../assets/js/pages/admin-guard.js"></script>
   <script defer src="../assets/js/pages/admin-data.js"></script>
-
   <script defer src="../assets/js/pages/admin-clinics.js"></script>
 </head>
 <body>
@@ -25,9 +25,9 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Admin</span>
+      <span class="badge">Administração</span>
       <h1>Clínicas</h1>
-      <p class="lead">Aprovar, verificar, ativar/desativar e cadastrar clínicas.</p>
+      <p class="lead">Cadastre, revise e controle o status de clínicas do sistema.</p>
     </section>
 
     <section class="card">
@@ -37,7 +37,7 @@
           <a class="btn btn-light" href="/admin/index.html">Voltar</a>
         </div>
         <div style="min-width:240px">
-          <input class="input" id="q" placeholder="Buscar por nome/CNPJ..." />
+          <input class="input" id="q" placeholder="Buscar por nome/CNPJ..." aria-label="Buscar clínica" />
         </div>
       </div>
 
@@ -83,5 +83,12 @@
     </div>
 
   </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
 </body>
 </html>

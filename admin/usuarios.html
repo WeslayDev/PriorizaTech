@@ -13,10 +13,10 @@
   <script defer src="../assets/js/accessibility.js"></script>
   <script defer src="../assets/js/nav.js"></script>
   <script defer src="../assets/js/app-init.js"></script>
+  <script defer src="../../assets/js/pages/guard-clinic.js"></script>
 
   <script defer src="../assets/js/pages/admin-guard.js"></script>
   <script defer src="../assets/js/pages/admin-data.js"></script>
-
   <script defer src="../assets/js/pages/admin-users.js"></script>
 </head>
 <body>
@@ -25,9 +25,9 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Admin</span>
+      <span class="badge">Administração</span>
       <h1>Usuários</h1>
-      <p class="lead">Gerencie pacientes e contas do sistema.</p>
+      <p class="lead">Gerencie usuários do sistema e controle o acesso.</p>
     </section>
 
     <section class="card">
@@ -37,7 +37,7 @@
           <a class="btn btn-light" href="/admin/index.html">Voltar</a>
         </div>
         <div style="min-width:240px">
-          <input class="input" id="q" placeholder="Buscar por nome/email..." />
+          <input class="input" id="q" placeholder="Buscar por nome/email..." aria-label="Buscar usuário" />
         </div>
       </div>
 
@@ -49,7 +49,7 @@
             <tr>
               <th>Nome</th>
               <th>Email</th>
-              <th>Role</th>
+              <th>Permissão</th>
               <th>Status</th>
               <th style="width: 280px;">Ações</th>
             </tr>
@@ -76,11 +76,11 @@
             <input class="input" name="email" type="email" required />
           </div>
           <div class="field">
-            <label>Role</label>
+            <label>Permissão</label>
             <select class="select" name="role">
-              <option value="user">user</option>
-              <option value="clinic">clinic</option>
-              <option value="admin">admin</option>
+              <option value="user">Paciente</option>
+              <option value="clinic">Clínica</option>
+              <option value="admin">Administrador</option>
             </select>
           </div>
           <div class="actions">
@@ -91,5 +91,12 @@
     </div>
 
   </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="container footer-inner">
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
+    </div>
+  </footer>
 </body>
 </html>

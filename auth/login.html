@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Entrar — PCD Saúde</title>
+  <title>Entrar</title>
 
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
@@ -24,14 +24,13 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Fluxo 02</span>
       <h1>Entrar</h1>
       <p class="lead">Acesse sua conta para buscar e agendar consultas.</p>
     </section>
 
     <section class="auth-wrap">
       <article class="card">
-        <h2>Login com email e senha</h2>
+        <h2>Login</h2>
         <form class="form" id="loginForm">
           <div class="field">
             <label for="email">Email</label>
@@ -51,25 +50,16 @@
             <a class="btn btn-light" href="register-step1.html">Criar conta</a>
           </div>
         </form>
-
-        <hr class="sep" />
-
-        <div class="notice">
-          <strong>Integração com backend:</strong>
-          <p class="muted" style="margin:6px 0 0">
-            Este formulário já está separado para bater em <code>/api/auth/login</code> no futuro.
-          </p>
-        </div>
       </article>
 
       <aside class="card">
-        <h2>Outras opções</h2>
-        <p class="muted">Você pode habilitar métodos alternativos no cadastro.</p>
+        <h2>Acesso simplificado</h2>
+        <p class="muted">Você pode habilitar métodos alternativos na criação da conta.</p>
 
-        <div class="kpi">
+        <div class="kpi" style="margin-top:10px">
           <div class="kpi-item">
             <strong>Biometria</strong>
-            <span>Touch ID / Digital</span>
+            <span>Digital / Touch ID</span>
           </div>
           <div class="kpi-item">
             <strong>Reconhecimento facial</strong>
@@ -81,23 +71,17 @@
           </div>
           <div class="kpi-item">
             <strong>QR Code</strong>
-            <span>Cuidador / Acompanhante</span>
+            <span>Cuidador / acompanhante</span>
           </div>
-        </div>
-
-        <div class="callout">
-          <p style="margin:0">
-            Depois, na área admin (vamos fazer no final), dá pra configurar regras e permissões.
-          </p>
         </div>
       </aside>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Rodapé">
     <div class="container footer-inner">
-      <small class="muted">Fluxo 02 — Login</small>
-      <small class="muted">PCD Saúde</small>
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
     </div>
   </footer>
 </body>

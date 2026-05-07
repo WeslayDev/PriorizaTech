@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Criar conta — Etapa 2</title>
+  <title>Criar conta — Perfil</title>
 
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
@@ -23,14 +23,13 @@
 
   <main id="conteudo" class="container">
     <section class="page-head">
-      <span class="badge">Fluxo 02</span>
-      <h1>Criar conta</h1>
-      <p class="lead">Etapa 2/6 — Tipo de deficiência</p>
+      <h1>Seu perfil</h1>
+      <p class="lead">Essas informações ajudam a personalizar a experiência e o atendimento.</p>
 
       <div class="stepbar">
         <div class="step-pill"><span class="dot">1</span> Dados</div>
-        <div class="step-pill" data-active="true"><span class="dot">2</span> Deficiência</div>
-        <div class="step-pill"><span class="dot">3</span> Necessidades</div>
+        <div class="step-pill" data-active="true"><span class="dot">2</span> Perfil</div>
+        <div class="step-pill"><span class="dot">3</span> Preferências</div>
         <div class="step-pill"><span class="dot">4</span> Endereço</div>
         <div class="step-pill"><span class="dot">5</span> Segurança</div>
         <div class="step-pill"><span class="dot">6</span> Verificação</div>
@@ -40,15 +39,15 @@
     <section class="card">
       <form class="form" id="step2Form">
         <div class="field">
-          <label>Tipo de deficiência</label>
-          <div class="chips" id="disabilityChips" role="radiogroup" aria-label="Tipos de deficiência">
+          <label>Tipo (opcional)</label>
+          <div class="chips" id="disabilityChips" role="radiogroup" aria-label="Perfil">
             <label class="chip"><input type="radio" name="disability" value="visual" /> Visual</label>
             <label class="chip"><input type="radio" name="disability" value="auditiva" /> Auditiva</label>
             <label class="chip"><input type="radio" name="disability" value="motora" /> Motora</label>
             <label class="chip"><input type="radio" name="disability" value="cognitiva" /> Cognitiva</label>
             <label class="chip"><input type="radio" name="disability" value="multipla" /> Múltipla</label>
           </div>
-          <div class="hint">Serve para personalização e filtros (não substitui laudo).</div>
+          <div class="hint">Você pode alterar depois nas configurações.</div>
         </div>
 
         <div class="two-col">
@@ -58,9 +57,9 @@
           </div>
 
           <div class="field">
-            <label for="report">Upload de laudo (opcional)</label>
+            <label for="report">Documento (opcional)</label>
             <input class="input" id="report" name="report" type="file" accept=".pdf,.png,.jpg,.jpeg" />
-            <div class="hint">Front-end: guarda apenas o nome do arquivo para o backend depois.</div>
+            <div class="hint">Você pode enviar depois, se necessário.</div>
           </div>
         </div>
 
@@ -72,10 +71,10 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Rodapé">
     <div class="container footer-inner">
-      <small class="muted">Fluxo 02 — Cadastro (Etapa 2)</small>
-      <small class="muted">PCD Saúde</small>
+      <small class="muted">© PriorizaTech</small>
+      <small class="muted"><a href="/onboarding/interface.html">Preferências de acessibilidade</a></small>
     </div>
   </footer>
 </body>
